@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Dinas Kominfo Banyumas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -41,19 +42,13 @@
             font-size: 1.8rem;
         }
 
-        .left-panel p {
-            margin-top: 15px;
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-
         .right-panel {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 40px;
-            position: relative; /* Diperlukan agar tombol absolute bisa posisinya tepat */
+            position: relative;
         }
 
         .card {
@@ -80,7 +75,6 @@
             background-color: #083a6f;
         }
 
-        /* Tambahan: tombol kembali */
         .btn-back {
             position: absolute;
             top: 15px;
@@ -93,66 +87,66 @@
             border-radius: 8px;
             text-decoration: none;
         }
+
         .btn-back:hover {
             background-color: #0b4f91;
             color: #fff;
         }
 
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #0b4f91;
+        }
+
         @media (max-width: 768px) {
-            .left-panel {
-                display: none;
-            }
-            .right-panel {
-                flex: 1 1 100%;
-            }
+            .left-panel { display: none; }
+            .right-panel { flex: 1 1 100%; }
         }
     </style>
 </head>
 <body>
     
 <div class="login-wrapper">
-    <!-- Kiri: Banner / Landing -->
     <div class="left-panel">
         <img src="{{ asset('images/Lambang_Kabupaten_Banyumas.png') }}" alt="Logo Kominfo">
         <h1>Sistem Booking Project Dinas Komunikasi dan Informatika<br>Kabupaten Banyumas</h1>
-        <p>
-            Platform digital untuk mahasiswa dalam mendaftar, memilih, dan mengelola project magang di lingkungan DINKOMINFO Banyumas.
-        </p>
+        <p>Platform digital untuk mahasiswa dalam mendaftar, memilih, dan mengelola project magang.</p>
         <p class="mt-4 small opacity-75">
-            Dinas Komunikasi dan Informatika Kabupaten Banyumas © {{ date('Y') }}<br>
+            © {{ date('Y') }} Dinas Komunikasi dan Informatika Kabupaten Banyumas<br>
             <a href="https://dinkominfo.banyumaskab.go.id" class="text-white text-decoration-underline" target="_blank">dinkominfo.banyumaskab.go.id</a>
         </p>
     </div>
 
-    <!-- Kanan: Form Login -->
     <div class="right-panel">
-        <!-- Tambahan: tombol kembali seperti di register -->
         <a href="{{ route('landing') }}" class="btn-back">← Kembali</a>
 
         <div class="card p-4">
-
-            {{-- Tombol kembali ke landing page (kode lama tetap dibiarkan agar tidak menghapus apapun) --}}
-            <div class="mb-3 text-start d-none">
-                <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm">
-                    ← Kembali ke Beranda
-                </a>
-            </div>
-
             <h4 class="card-title mb-4">Masuk ke Akun Anda</h4>
+
             @if (session('error'))
                 <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
 
             <form method="POST" action="{{ route('login') }}">
                 @csrf
+
                 <div class="mb-3">
                     <label for="email" class="form-label">Alamat Email</label>
                     <input type="email" name="email" id="email" class="form-control" placeholder="nama@email.com" required autofocus>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 password-toggle">
                     <label for="password" class="form-label">Kata Sandi</label>
                     <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <i class="bi bi-eye" id="togglePassword"></i>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -160,7 +154,6 @@
                         <input type="checkbox" name="remember" id="remember">
                         <label for="remember">Ingat saya</label>
                     </div>
-                    {{-- <a href="#" class="text-decoration-none text-primary">Lupa Password?</a> --}}
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100 py-2">Masuk</button>
@@ -172,6 +165,18 @@
         </div>
     </div>
 </div>
+
+<script>
+document.querySelectorAll('.password-toggle i').forEach(icon => {
+    icon.addEventListener('click', () => {
+        const input = icon.previousElementSibling;
+        const isPassword = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPassword ? 'text' : 'password');
+        icon.classList.toggle('bi-eye');
+        icon.classList.toggle('bi-eye-slash');
+    });
+});
+</script>
 
 </body>
 </html>

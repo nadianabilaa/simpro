@@ -8,7 +8,7 @@
                     <img src="{{ asset('images/logo-kominfo.png') }}" alt="Logo" class="h-8 w-auto">
                 </a>
                 <div class="ml-6 hidden sm:flex space-x-6">
-                    <a href="{{ route('dashboard') }}" class="text-blue-600 font-medium hover:text-blue-800 transition">Dashboard</a>
+                    <a href="{{ route('user.dashboard') }}" class="text-blue-600 font-medium hover:text-blue-800 transition">Dashboard</a>
                 </div>
             </div>
 
